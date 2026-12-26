@@ -1,0 +1,2 @@
+import { Link } from '@tanstack/react-router';
+export function ResetPasswordPage(){return <main className="min-h-screen flex items-center justify-center p-6"><section className="max-w-md rounded-xl border p-6 space-y-3"><h1 className="text-xl font-semibold">Password reset unavailable</h1><p className="text-sm text-muted-foreground">Password reset links require an outbound email provider, which is not configured. Contact the application administrator.</p><Link to="/login" className="text-primary underline">Return to sign in</Link></section></main>}

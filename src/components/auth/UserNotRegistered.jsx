@@ -1,0 +1,2 @@
+import { Link } from '@tanstack/react-router';
+export function UserNotRegistered(){return <main className="min-h-screen flex items-center justify-center p-6"><section className="max-w-md rounded-xl border p-6 space-y-3"><h1 className="text-xl font-semibold">Account unavailable</h1><p className="text-sm text-muted-foreground">This account cannot access the application. Sign in with another account or contact the administrator.</p><Link to="/login" className="text-primary underline">Return to sign in</Link></section></main>}

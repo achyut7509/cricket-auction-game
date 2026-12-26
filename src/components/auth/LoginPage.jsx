@@ -1,0 +1,10 @@
+import { useState } from 'react';
+import { Link, useSearch } from '@tanstack/react-router';
+import { localClient } from '@/api/localClient';
+import { Button } from '@/components/ui/button';
+
+export function LoginPage(){
+ const search=useSearch({strict:false}); const [identifier,setIdentifier]=useState(''); const [password,setPassword]=useState(''); const [error,setError]=useState(''); const [busy,setBusy]=useState(false);
+ async function submit(e){e.preventDefault();setError('');setBusy(true);try{const result=await localClient.auth.login({identifier,password});window.location.assign(result.user.role==='host'?'/admin/players':search.returnTo||'/dashboard');}catch(err){setError(err.message||'Unable to sign in');}finally{setBusy(false);}}
+ return <main className="min-h-screen arena-bg flex items-center justify-center p-5"><form onSubmit={submit} className="w-full max-w-md rounded-2xl border border-border bg-card p-7 shadow-xl space-y-5"><div><p className="text-sm text-primary font-semibold">CRICKET AUCTION ARENA</p><h1 className="text-2xl font-bold mt-2">Welcome back</h1><p className="text-sm text-muted-foreground mt-1">Sign in to join or manage your auction rooms.</p></div>{error&&<p role="alert" className="text-sm text-destructive">{error}</p>}<label className="block text-sm">Email or username<input required type="text" autoComplete="username" value={identifier} onChange={e=>setIdentifier(e.target.value)} className="mt-1 w-full rounded-lg border bg-background px-3 py-2"/></label><label className="block text-sm">Password<input required type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} className="mt-1 w-full rounded-lg border bg-background px-3 py-2"/></label><Button className="w-full" disabled={busy}>{busy?'Signing in…':'Sign in'}</Button><p className="text-sm text-center text-muted-foreground">New here? <Link to="/register" className="text-primary underline">Create an account</Link></p><p className="text-xs text-center text-muted-foreground">Self-hosted account authentication. Social login and email OTP are not enabled.</p></form></main>
+}

@@ -1,0 +1,2 @@
+import { Link } from '@tanstack/react-router';
+export function ForgotPasswordPage(){return <main className="min-h-screen flex items-center justify-center p-6"><section className="max-w-md rounded-xl border p-6 space-y-3"><h1 className="text-xl font-semibold">Password assistance</h1><p className="text-sm text-muted-foreground">Email delivery is not configured in this self-hosted edition. Ask the application administrator to reset your account credentials.</p><Link to="/login" className="text-primary underline">Return to sign in</Link></section></main>}
